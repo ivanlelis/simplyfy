@@ -8,7 +8,7 @@ import { normalizeText } from "../lib/normalize";
 import { buildPrompt } from "../lib/ai/prompt";
 
 
-import type { RiskCategory, Severity, RiskSummary, RuleMatch } from "../lib/rules/types";
+import type { RiskCategory, Severity, RuleMatch } from "../lib/rules/types";
 
 
 function isSupportedFile(file: File) {
@@ -28,95 +28,6 @@ function dedupeBySentenceHighestSeverity(matches: RuleMatch[]): RuleMatch[] {
 
     return Array.from(bestPerLine.values());
 }
-
-// Build summary based on what the user actually sees
-function initCategoryCounts(): Record<RiskCategory, number> {
-    return {
-        // ── Lifecycle ──
-        termination: 0,
-        terminationImbalance: 0,
-        autoRenewal: 0,
-        serviceChange: 0,
-        survivalClauses: 0,
-        postTerminationObligations: 0,
-
-        // ── Financial ──
-        penalty: 0,
-        payment: 0,
-        nonRefundable: 0,
-        unilateralPricing: 0,
-        unilateralScopeReduction: 0,
-        soleRemedy: 0,
-        noServiceCredits: 0,
-        feeShifting: 0,
-
-        // ── Legal ──
-        liability: 0,
-        indemnity: 0,
-        confidentiality: 0,
-        governingLaw: 0,
-        dispute: 0,
-        nonCompete: 0,
-        policyEnforcementDiscretion: 0,
-        noCureObligation: 0,
-        arbitrationMandatory: 0,
-        classActionWaiver: 0,
-        venueSelection: 0,
-        asymmetricObligations: 0,
-        reasonableEffortsOnly: 0,
-        bestEffortsDisclaimed: 0,
-
-        // ── Data / Content ──
-        dataLossDisclaimer: 0,
-        dataDeletion: 0,
-        dataPortabilityLimits: 0,
-        userBackupResponsibility: 0,
-
-        // ── IP ──
-        ip: 0,
-    };
-}
-
-
-function summarizeMatches(matches: RuleMatch[]): RiskSummary {
-    const byCategory = initCategoryCounts();
-    let maxSeverity: Severity = 1;
-
-    for (const m of matches) {
-        byCategory[m.category] += 1;
-        if (m.severity > maxSeverity) maxSeverity = m.severity;
-    }
-
-    return {
-        totalMatches: matches.length,
-        byCategory,
-        maxSeverity,
-    };
-}
-
-function buildDetectedRisksSummary(matches: RuleMatch[]): string {
-    if (!matches.length) return "• (None)";
-
-    // Dedup by (category + title) so the summary doesn't feel spammy
-    const seen = new Set<string>();
-    const lines: string[] = [];
-
-    for (const m of matches) {
-        const key = `${m.category}::${m.title}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-
-        // Keep it human-readable; avoid enums/internal IDs
-        // Include a short quote to ground the explanation
-        const quote = m.lineText.trim().replace(/\s+/g, " ");
-        const clipped = quote.length > 160 ? quote.slice(0, 160) + "…" : quote;
-
-        lines.push(`• ${m.title} — "${clipped}"`);
-    }
-
-    return lines.join("\n");
-}
-
 
 export function useExplain() {
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -240,7 +151,6 @@ export function useExplain() {
             // Phase 3: Rule Engine
             const { matches: rawMatches } = scanTextForRisks(cleanText, RULES);
             const matches = dedupeBySentenceHighestSeverity(rawMatches);
-            const summary = summarizeMatches(matches);
 
             // ✅ STEP 1 — Build confirmed risk items (NO AI)
             const confirmedRiskItems = buildConfirmedRiskItems(matches);
