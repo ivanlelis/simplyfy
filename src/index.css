@@ -281,7 +281,7 @@ textarea {
 
 .text-area__input:focus {
   border-color: rgba(244, 244, 245, 0.4);
-  box-shadow: 0 0 0 2px rgba(244, 244, 245, 0.2);
+  box-shadow: 0 0 0 2px rgba(244, 244, 245, 0.116);
 }
 
 .text-area__input::placeholder {
