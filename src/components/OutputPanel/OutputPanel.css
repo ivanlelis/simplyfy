@@ -1,0 +1,116 @@
+.surface {
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-border);
+    background: var(--color-panel-strong);
+}
+
+.surface--tall {
+    min-height: 420px;
+    display: flex;
+    width: 100%;
+}
+
+.surface--tall>* {
+    flex: 1;
+}
+
+.surface__pre {
+    margin: 0;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: #e4e4e7;
+}
+
+.placeholder {
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.placeholder__title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.placeholder__text {
+    margin: 0;
+}
+
+.placeholder__highlight {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.placeholder__list {
+    margin-top: 0.25rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.chip {
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-border);
+    background: #09090f;
+    padding: 0.75rem 1rem;
+}
+
+.output-panel__surface {
+    position: relative;
+}
+
+.surface--blurred {
+    filter: blur(3px);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.output-panel__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: rgba(9, 9, 11, 0.75);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    color: var(--color-text);
+    z-index: 1;
+}
+
+.output-panel__overlay-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.output-panel__overlay-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: rgba(244, 244, 245, 0.85);
+}
+
+.output-panel__overlay-progress {
+    width: clamp(200px, 60%, 320px);
+    height: 0.35rem;
+    border-radius: 999px;
+    background: rgba(244, 244, 245, 0.15);
+    overflow: hidden;
+}
+
+.output-panel__overlay-progress-bar {
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    border-radius: inherit;
+    transition: width 0.2s ease;
+}
